@@ -126,3 +126,7 @@ demo_out/
 
 # Worktrees
 .worktrees/
+
+# ZCode session artifacts
+.v2c/
+.zcode/

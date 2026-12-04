@@ -1,0 +1,197 @@
+{
+  "graph_id": "e02021b8-4770-4d6b-8145-179bc9713782",
+  "nodes": [
+    {
+      "id": "zhangwei",
+      "type": "person",
+      "properties": {
+        "公司": "华为技术有限公司",
+        "content": "张伟"
+      }
+    },
+    {
+      "id": "likun",
+      "type": "person",
+      "properties": {
+        "公司": "北京大学",
+        "content": "李坤"
+      }
+    },
+    {
+      "id": "chenjing",
+      "type": "person",
+      "properties": {
+        "公司": "智源研究院",
+        "content": "陈静"
+      }
+    },
+    {
+      "id": "huawei",
+      "type": "organization",
+      "properties": {
+        "城市": "深圳",
+        "content": "华为技术有限公司"
+      }
+    },
+    {
+      "id": "pku",
+      "type": "organization",
+      "properties": {
+        "城市": "北京",
+        "content": "北京大学"
+      }
+    },
+    {
+      "id": "biaiyuan",
+      "type": "organization",
+      "properties": {
+        "城市": "北京",
+        "content": "智源研究院"
+      }
+    },
+    {
+      "id": "kg",
+      "type": "concept",
+      "properties": {
+        "content": "知识图谱"
+      }
+    },
+    {
+      "id": "nlp",
+      "type": "concept",
+      "properties": {
+        "content": "自然语言处理"
+      }
+    },
+    {
+      "id": "falkordb",
+      "type": "technology",
+      "properties": {
+        "content": "FalkorDB 图数据库"
+      }
+    },
+    {
+      "id": "semantica",
+      "type": "technology",
+      "properties": {
+        "content": "Semantica 语义基础设施"
+      }
+    },
+    {
+      "id": "beijing",
+      "type": "location",
+      "properties": {
+        "content": "北京"
+      }
+    },
+    {
+      "id": "shenzhen",
+      "type": "location",
+      "properties": {
+        "content": "深圳"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "7aac979d-a33e-5511-ada5-99247f8927ce",
+      "familyId": "7aac979d-a33e-5511-ada5-99247f8927ce",
+      "source_id": "zhangwei",
+      "target_id": "huawei",
+      "type": "创立",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "788653b5-c220-5cdb-b938-bb2d8465bc41",
+      "familyId": "788653b5-c220-5cdb-b938-bb2d8465bc41",
+      "source_id": "likun",
+      "target_id": "pku",
+      "type": "任职于",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "7cdb7ecb-362c-5253-a9e1-c59dbb72e20f",
+      "familyId": "7cdb7ecb-362c-5253-a9e1-c59dbb72e20f",
+      "source_id": "chenjing",
+      "target_id": "biaiyuan",
+      "type": "任职于",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "fb600c36-89f0-5977-b7c0-48279b7e6ff1",
+      "familyId": "fb600c36-89f0-5977-b7c0-48279b7e6ff1",
+      "source_id": "huawei",
+      "target_id": "shenzhen",
+      "type": "位于",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "89bb9b65-6ca6-5556-8f20-954f22df0a94",
+      "familyId": "89bb9b65-6ca6-5556-8f20-954f22df0a94",
+      "source_id": "pku",
+      "target_id": "beijing",
+      "type": "位于",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "9ef9af01-049e-5405-ab22-97c23b034294",
+      "familyId": "9ef9af01-049e-5405-ab22-97c23b034294",
+      "source_id": "biaiyuan",
+      "target_id": "beijing",
+      "type": "位于",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "5cd2537a-9d48-52d9-97e7-5df641a653e4",
+      "familyId": "5cd2537a-9d48-52d9-97e7-5df641a653e4",
+      "source_id": "semantica",
+      "target_id": "kg",
+      "type": "构建",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "aaeb3188-39df-5f69-b155-dff7e0612838",
+      "familyId": "aaeb3188-39df-5f69-b155-dff7e0612838",
+      "source_id": "kg",
+      "target_id": "falkordb",
+      "type": "存储于",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "3d9010d0-0a48-56bd-878c-cf64cf9f8108",
+      "familyId": "3d9010d0-0a48-56bd-878c-cf64cf9f8108",
+      "source_id": "kg",
+      "target_id": "nlp",
+      "type": "依赖",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "f7bbdd38-5391-5818-a425-89dd384b3fac",
+      "familyId": "f7bbdd38-5391-5818-a425-89dd384b3fac",
+      "source_id": "chenjing",
+      "target_id": "kg",
+      "type": "研究",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "9eebe2ea-3503-5159-bac0-206a4d69c10a",
+      "familyId": "9eebe2ea-3503-5159-bac0-206a4d69c10a",
+      "source_id": "likun",
+      "target_id": "nlp",
+      "type": "研究",
+      "weight": 1.0,
+      "properties": {}
+    }
+  ],
+  "links": []
+}
