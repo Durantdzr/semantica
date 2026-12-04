@@ -44,7 +44,7 @@ export type OntologyEntityOwner = {
 
 async function parseResponse<T>(response: Response): Promise<T> {
   if (!response.ok) {
-    let detail = `Request failed with status ${response.status}`;
+    let detail = `请求失败，状态码 ${response.status}`;
     try {
       const body = await response.json();
       detail = body.detail || detail;
@@ -55,7 +55,7 @@ async function parseResponse<T>(response: Response): Promise<T> {
   }
   const data = await response.json();
   if (response.status === 207) {
-    console.warn("Partial Success:", data.message || "Warning: 207 Multi-Status");
+    console.warn("Partial Success:", data.message || "警告：207 部分成功");
   }
   return data as T;
 }
