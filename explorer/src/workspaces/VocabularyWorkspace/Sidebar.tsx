@@ -44,18 +44,18 @@ export function Sidebar({ onSelectConcept }: SidebarProps) {
         </h2>
         <p style={{ color: '#8b949e', fontSize: 13, margin: 0 }}>
           {schemes.length
-            ? `${schemes.length} vocabulary scheme${schemes.length > 1 ? 's' : ''}`
-            : 'No vocabularies loaded'}
+            ? `${schemes.length} 个词表方案`
+            : '尚未加载词表'}
         </p>
       </div>
 
       {/* Scheme selector */}
       <div style={{ padding: '12px 16px', borderBottom: '1px solid rgba(88,166,255,0.1)' }}>
         {schemesLoading ? (
-          <div style={{ color: '#8b949e', fontSize: 13 }}>Loading schemes…</div>
+          <div style={{ color: '#8b949e', fontSize: 13 }}>词表方案加载中…</div>
         ) : schemes.length === 0 ? (
           <div style={{ color: '#484f58', fontSize: 13, fontStyle: 'italic' }}>
-            No schemes found. Import a .ttl or .rdf file below.
+            未找到词表方案。请在下方导入 .ttl 或 .rdf 文件。
           </div>
         ) : (
           <select
