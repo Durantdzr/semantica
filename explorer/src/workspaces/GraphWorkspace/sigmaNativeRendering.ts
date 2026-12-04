@@ -365,7 +365,7 @@ export const drawSemanticaNodeHover: NodeHoverDrawingFunction = (context, rawDat
   const borderColor = resolveAccentBorderColor(data.ringSize, data.ringColor, data.borderColor, hoverTheme.borderColor);
   const metaLabel = (typeof data.nodeType === "string" && data.nodeType.trim().length > 0)
     ? data.nodeType.replaceAll("_", " ").toUpperCase()
-    : "NODE";
+    : "节点";
 
   context.save();
   context.textBaseline = "top";
