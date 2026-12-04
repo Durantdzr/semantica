@@ -2,27 +2,29 @@ import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { BrainCircuit, Play, RotateCcw, CheckCircle2, AlertCircle, Zap, GitBranch, Info } from "lucide-react";
 
-const SAMPLE_FACTS = `抑制(二甲双胍, mTOR)
-导致(mTOR, 神经退行性疾病)
-治疗(二甲双胍, 糖尿病)`;
+// 推理模板数据保持英文原文：谓词/实体是专业术语，且后端 reasoner.py 的
+// 规则解析器只认 IF/AND/THEN 语法（reasoner.py:751），中文关键字会解析失败。
+const SAMPLE_FACTS = `inhibits(Metformin, mTOR)
+causes(mTOR, Neurodegeneration)
+treats(Metformin, Diabetes)`;
 
-const SAMPLE_RULE = `如果 抑制(二甲双胍, mTOR) 且 导致(mTOR, 神经退行性疾病) 则 候选药物(二甲双胍, 阿尔茨海默病)`;
+const SAMPLE_RULE = `IF inhibits(Metformin, mTOR) AND causes(mTOR, Neurodegeneration) THEN candidate(Metformin, Alzheimer's)`;
 
 const TEMPLATES = [
   {
     label: "药物候选",
-    facts: `抑制(二甲双胍, mTOR)\n导致(mTOR, 神经退行性疾病)\n治疗(二甲双胍, 糖尿病)`,
-    rule: `如果 抑制(二甲双胍, mTOR) 且 导致(mTOR, 神经退行性疾病) 则 候选药物(二甲双胍, 阿尔茨海默病)`,
+    facts: `inhibits(Metformin, mTOR)\ncauses(mTOR, Neurodegeneration)\ntreats(Metformin, Diabetes)`,
+    rule: `IF inhibits(Metformin, mTOR) AND causes(mTOR, Neurodegeneration) THEN candidate(Metformin, Alzheimer's)`,
   },
   {
     label: "基因 → 疾病",
-    facts: `表达于(BRCA1, 乳腺)\n突变于(BRCA1, 癌症)\n关联于(乳腺, 癌症)`,
-    rule: `如果 突变于(X, 癌症) 且 表达于(X, Y) 则 风险基因(X, Y)`,
+    facts: `expressed_in(BRCA1, Breast)\nmutated_in(BRCA1, Cancer)\nassociated_with(Breast, Cancer)`,
+    rule: `IF mutated_in(X, Cancer) AND expressed_in(X, Y) THEN risk_gene(X, Y)`,
   },
   {
     label: "通路激活",
-    facts: `激活(EGF, EGFR)\n下游于(MAPK, EGFR)\n下游于(AKT, EGFR)`,
-    rule: `如果 激活(X, EGFR) 且 下游于(Y, EGFR) 则 激活(X, Y)`,
+    facts: `activates(EGF, EGFR)\ndownstream_of(MAPK, EGFR)\ndownstream_of(AKT, EGFR)`,
+    rule: `IF activates(X, EGFR) AND downstream_of(Y, EGFR) THEN activates(X, Y)`,
   },
 ];
 
@@ -126,7 +128,7 @@ export function ReasoningWorkspace() {
 
           <div>
             <label className="ws-label">规则</label>
-            <div className="ws-body" style={{ marginBottom: 8 }}>使用 <code style={{ color: "var(--ws-amber)", fontSize: 11 }}>如果 … 且 … 则 …</code> 语法。推理服务不可用时回退到内置匹配器。</div>
+            <div className="ws-body" style={{ marginBottom: 8 }}>使用 <code style={{ color: "var(--ws-amber)", fontSize: 11 }}>IF … AND … THEN …</code> 语法，谓词与实体为英文专业术语。推理服务不可用时回退到内置匹配器。</div>
             <textarea
               className="ws-textarea"
               value={rules}
