@@ -76,7 +76,7 @@ function EntryRow({ entry }: { entry: ReturnType<typeof useRegistry>[number] }) 
         {hasDetail ? (
           <button
             onClick={() => setExpanded((v) => !v)}
-            title={expanded ? "Collapse details" : "Expand details"}
+            title={expanded ? "收起详情" : "展开详情"}
             style={expandBtnStyle}
           >
             {expanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
@@ -109,24 +109,24 @@ export function RegistryTab() {
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <ClipboardList size={18} color="#4aa3ff" />
           <div>
-            <div style={{ color: "#ebf3ff", fontSize: 16, fontWeight: 700 }}>Document Registry</div>
+            <div style={{ color: "#ebf3ff", fontSize: 16, fontWeight: 700 }}>文档注册表</div>
             <div style={{ color: "#8b949e", fontSize: 12 }}>
-              Audit log of all KG and Ontology mutations this session
+              本次会话所有图谱与本体变更的审计日志
             </div>
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <span style={{ color: "#8fa8c6", fontSize: 12 }}>
-            {entries.length} event{entries.length !== 1 ? "s" : ""}
+            {entries.length} 条事件
           </span>
           {entries.length > 0 ? (
             <button
               onClick={clearRegistry}
-              title="Clear all events"
+              title="清除所有事件"
               style={clearBtnStyle}
             >
               <Trash2 size={13} />
-              <span>Clear</span>
+              <span>清除</span>
             </button>
           ) : null}
         </div>
@@ -161,7 +161,7 @@ export function RegistryTab() {
                   transition: "all 140ms ease",
                 }}
               >
-                {op === "all" ? "All" : (meta?.label ?? op)}
+                {op === "all" ? "全部" : (meta?.label ?? op)}
               </button>
             );
           })}
@@ -174,10 +174,10 @@ export function RegistryTab() {
           <div style={emptyStateStyle}>
             <ClipboardList size={36} color="rgba(127,208,255,0.15)" />
             <div style={{ color: "#8b949e", fontSize: 14, marginTop: 12, fontWeight: 500 }}>
-              No events recorded yet
+              暂无事件记录
             </div>
             <div style={{ color: "#6a7f97", fontSize: 12, marginTop: 4, textAlign: "center", maxWidth: 300 }}>
-              Import a file, run reasoning, or merge entities to see activity appear here.
+              导入文件、运行推理或合并实体后，相关活动将显示在此处。
             </div>
           </div>
         ) : (
